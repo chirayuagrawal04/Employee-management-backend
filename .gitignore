@@ -1,0 +1,10 @@
+node_modules/
+logs/
+dist/
+src/build/
+
+#environment variable
+.env
+
+# Test Coverage
+coverage/

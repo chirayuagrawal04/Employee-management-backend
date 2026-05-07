@@ -1,0 +1,40 @@
+const { formatToIndianDateString } = require('../utils/dateFormatter');
+
+module.exports = {
+  LEAVE_REQUEST_STATUS: ({ name, status, fromDate, toDate, reason }) => {
+    const isApproved = status.toLowerCase() === 'approved';
+    const statusTitle = isApproved ? 'Leave Request Approved' : 'Leave Request Rejected';
+    const statusMessage = isApproved 
+      ? 'Good news! Your leave request has been approved. Please ensure all pending tasks are properly handed over before you begin your leave.'
+      : 'We regret to inform you that your leave request has been rejected. For more information about this decision, please contact the HR department.';
+    const additionalMessage = isApproved
+      ? 'If there are any changes to your leave plans, kindly inform the HR department as soon as possible.'
+      : 'If you wish to submit a new request for different dates, please do so via the leave management system.';
+    const closingMessage = isApproved ? 'Enjoy your time off!' : 'Thank you for your understanding.';
+
+    return `<!DOCTYPE html>
+<html>
+<body>
+  <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333333;">
+    <div style="background-color: #332771; padding: 15px; color: white;">
+      <h2 style="margin: 0; color: white;">${statusTitle}</h2>
+    </div>
+    <div style="padding: 20px; border: 1px solid #ddd; border-top: none;">
+      <p>Hi ${name},</p>
+      <p>${statusMessage}</p>
+      <p><strong>Leave Details:</strong></p>
+      <ul>
+        <li>Status: <span style="color: ${isApproved ? '#4CAF50' : '#D84426'}; font-weight: bold;">${status.toUpperCase()}</span></li>
+        <li>From: ${formatToIndianDateString(fromDate)}</li>
+        <li>To: ${formatToIndianDateString(toDate)}</li>
+        <li>Reason: ${reason}</li>
+      </ul>
+      <p>${additionalMessage}</p>
+      <p>${closingMessage}</p>
+      <p>Best regards,<br>Mindefy Team</p>
+    </div>
+  </div>
+</body>
+</html>`;
+  }
+}; 
